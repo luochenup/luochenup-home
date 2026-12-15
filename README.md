@@ -1,5 +1,7 @@
 # luochenup.cn
 
+[访问主页](https://luochenup.cn/) · [进入博客](https://blog.luochenup.cn/)
+
 落尘up 的个人主页，使用原创星空、暮色与极光场景。站点是无依赖静态页面，由 EdgeOne Makers 从 `main` 分支构建发布。
 
 ## 本地构建
