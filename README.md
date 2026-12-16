@@ -11,7 +11,7 @@ npm run build
 python3 -m http.server 4173 --directory dist
 ```
 
-构建输出位于 `dist/`。正式站点由 EdgeOne 绑定 `luochenup.cn`，博客仍在 `blog.luochenup.cn`。
+构建输出位于 `dist/`，包含首页、独立 404 页、EdgeOne 响应头配置与站点资源。正式站点由 EdgeOne 绑定 `luochenup.cn`，博客仍在 `blog.luochenup.cn`。
 
 ## EdgeOne Makers
 
@@ -24,7 +24,7 @@ python3 -m http.server 4173 --directory dist
 
 推送到 `main` 后，EdgeOne 自动拉取、构建并发布。无需配置环境变量。静态图片和字体均由站点本地提供。
 
-环境音乐为 Shirfine 的《幻昼》（Illusionary Daytime），使用网易云音乐的公开播放入口，需联网播放。页面不自动播放，首次点击右上角音乐按钮后才加载，循环播放；切换到后台时暂停，返回后继续。音源配置在 `index.html` 的 `#ambient-music` 元素。
+环境音乐使用浏览器 Web Audio 合成，不依赖外部音源。页面不自动播放；点击右上角音乐按钮后播放，切到后台时暂停，返回后继续。
 
 ## 维护
 
