@@ -161,69 +161,55 @@ for (const link of document.querySelectorAll('[data-dialog]')) {
   })
 }
 
-// A quiet, locally synthesised pad with a higher bell voice. Only start on demand.
+// Shirfine — Illusionary Daytime (幻昼). Fetch and play only after a click.
 const sound = document.querySelector('.sound')
-const AudioEngine = window.AudioContext || window.webkitAudioContext
-const chords = [[45, 52, 59, 60, 76], [41, 48, 57, 64, 72], [48, 55, 59, 64, 79], [43, 50, 57, 62, 74]]
-let music
-function playMusic() {
-  const ctx = new AudioEngine()
-  const volume = ctx.createGain()
-  volume.gain.value = 0.17
-  volume.connect(ctx.destination)
-  let index = 0
-  let next = ctx.currentTime + 0.04
-  function schedule() {
-    if (next > ctx.currentTime + 1) return
-    next = Math.max(next, ctx.currentTime)
-    chords[index].forEach((note, n) => {
-      const bell = n === 4
-      const start = next + (bell ? 2.25 : n * 0.13)
-      const oscillator = ctx.createOscillator()
-      oscillator.frequency.value = 440 * 2 ** ((note - 69) / 12)
-      const envelope = ctx.createGain()
-      envelope.gain.setValueAtTime(0, start)
-      envelope.gain.linearRampToValueAtTime(bell ? 0.09 : 0.17, start + (bell ? 0.08 : 2.4))
-      envelope.gain.exponentialRampToValueAtTime(0.0001, start + (bell ? 5.5 : 10))
-      oscillator.connect(envelope).connect(volume)
-      oscillator.start(start)
-      oscillator.stop(start + 10.1)
-    })
-    index = (index + 1) % chords.length
-    next += 6
-  }
-  schedule()
-  const timer = setInterval(schedule, 500)
-  return { ctx, volume, timer }
+const music = document.querySelector('#ambient-music')
+let musicEnabled = false
+let playAttempt = 0
+music.volume = 0.25
+
+function updateSound() {
+  const action = musicEnabled ? '暂停' : '播放'
+  sound.setAttribute('aria-pressed', String(musicEnabled))
+  sound.setAttribute('aria-label', action + '环境音乐：幻昼 · Shirfine')
+  sound.title = action + '《幻昼》· Shirfine'
 }
 function stopMusic() {
-  if (!music) return
-  const { ctx, volume, timer } = music
-  music = null
-  clearInterval(timer)
-  volume.gain.setTargetAtTime(0, ctx.currentTime, 0.07)
-  setTimeout(() => ctx.close(), 400)
-  sound.setAttribute('aria-pressed', 'false')
-  sound.title = '播放环境音乐'
+  musicEnabled = false
+  ++playAttempt
+  music.pause()
+  updateSound()
 }
-if (AudioEngine) {
-  sound.hidden = false
-  sound.addEventListener('click', async () => {
-    if (music) return stopMusic()
-    try {
-      music = playMusic()
-      sound.setAttribute('aria-pressed', 'true')
-      sound.title = '关闭环境音乐'
-      await music.ctx.resume()
-    } catch {
-      stopMusic()
-      notify('当前浏览器无法播放环境音乐')
-    }
-  })
-  document.addEventListener('visibilitychange', () => {
-    if (!music) return
-    const state = document.hidden ? music.ctx.suspend() : music.ctx.resume()
-    state.catch(stopMusic)
-  })
-  window.addEventListener('pagehide', stopMusic)
+async function playMusic() {
+  const attempt = ++playAttempt
+  try {
+    if (music.error) music.load()
+    await music.play()
+    if (!musicEnabled || document.hidden) music.pause()
+  } catch {
+    // A later pause or play request owns the state when an old request settles.
+    if (attempt !== playAttempt) return
+    stopMusic()
+    notify('《幻昼》暂时无法播放，请稍后重试')
+  }
 }
+if (music.canPlayType('audio/mpeg')) sound.hidden = false
+sound.addEventListener('click', () => {
+  if (musicEnabled) return stopMusic()
+  musicEnabled = true
+  updateSound()
+  playMusic()
+})
+music.addEventListener('error', () => {
+  if (!musicEnabled) return
+  stopMusic()
+  notify('《幻昼》暂时无法播放，请稍后重试')
+})
+document.addEventListener('visibilitychange', () => {
+  if (!musicEnabled) return
+  if (document.hidden) {
+    ++playAttempt
+    music.pause()
+  } else playMusic()
+})
+window.addEventListener('pagehide', stopMusic)

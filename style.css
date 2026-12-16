@@ -94,7 +94,18 @@ footer, .location, .switcher, .count, .more, .address, .address button, .dismiss
 .masthead, footer { justify-content: space-between; }
 .masthead, .intro, footer { text-shadow: 0 2px 14px #04092366; }
 .brand { gap: 9px; font: 700 22px/1 "Avenir Next", -apple-system, "Segoe UI", sans-serif; letter-spacing: -.7px; }
-.brand img { margin-left: -4px; transition: transform .55s cubic-bezier(.35,.89,.32,1.3); }
+.brand img, .avatar {
+  display: block;
+  object-fit: contain;
+  /* Keep the face clear while fading the illustration's cut shoulder edges. */
+  -webkit-mask-image: radial-gradient(ellipse 75% 74% at 50% 24%, #000 58%, rgb(0 0 0 / .92) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 74% at 50% 24%, #000 58%, rgb(0 0 0 / .92) 72%, transparent 100%);
+  filter: drop-shadow(0 1px 4px rgb(129 162 255 / .16));
+}
+.brand img {
+  margin-left: -4px;
+  transition: transform .3s ease;
+}
 nav { margin-left: auto; gap: clamp(24px, 3vw, 52px); }
 nav a { position: relative; padding: 10px 0; font-size: 15px; font-weight: 500; color: #f0f3ff; transition: color .2s; }
 nav a::after {
@@ -335,7 +346,6 @@ dialog {
 dialog::backdrop { background: rgb(3 6 18 / .58); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
 dialog[open] { animation: arrive .28s ease-out; }
 .dismiss { position: absolute; top: 15px; right: 15px; width: 42px; height: 42px; color: #dfe6ff; }
-.avatar { border-radius: 50%; display: block; box-shadow: 0 0 0 3px #ffffff2b; }
 .feature { width: 32px; height: 32px; color: var(--accent); }
 h2 { font-size: clamp(22px, 5.8vw, 26px); line-height: 1.3; margin-top: 22px; }
 dialog p { font-size: 15px; line-height: 1.9; color: #ced6e9; margin-top: 14px; }
@@ -352,7 +362,7 @@ dialog p { font-size: 15px; line-height: 1.9; color: #ced6e9; margin-top: 14px; 
 .feedback:not(:empty) { margin-top: 10px; }
 .notice:not(:empty) { position: fixed; bottom: 16%; left: 50%; transform: translateX(-50%); background: #111830ed; border: 1px solid #ffffff40; padding: 10px 16px; border-radius: 16px; font-size: 14px; width: max-content; max-width: 80vw; }
 @media (hover: hover) {
-  .brand:hover img { transform: rotate(-16deg) scale(1.12); }
+  .brand:hover img { transform: translateY(-1px) scale(1.04); }
   nav a:hover, .more:hover { color: #fff; }
   nav a:hover::after { transform: scaleX(1); }
   .primary:hover, .circle:hover { transform: translateY(-3px); }
