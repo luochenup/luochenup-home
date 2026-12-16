@@ -24,7 +24,7 @@ python3 -m http.server 4173 --directory dist
 
 推送到 `main` 后，EdgeOne 自动拉取、构建并发布。无需配置环境变量。静态图片和字体均由站点本地提供。
 
-环境音乐使用浏览器 Web Audio 合成，不依赖外部音源。页面不自动播放；点击右上角音乐按钮后播放，切到后台时暂停，返回后继续。
+环境音乐为 Shirfine 的《幻昼》（Illusionary Daytime），通过网易云音乐的公开播放入口提供，需要联网播放。页面不自动播放；点击右上角音乐按钮后开始循环播放，切到后台时暂停，返回后继续。音源配置在 `index.html` 的 `#ambient-music` 元素。
 
 ## 维护
 

@@ -60,9 +60,10 @@
       <a href="https://blog.luochenup.cn/novel">说说</a>
       <a href="https://blog.luochenup.cn/about" data-dialog="profile">关于我</a>
     </nav>
-    <button class="sound" type="button" hidden aria-pressed="false" aria-label="环境音乐" title="播放环境音乐">
+    <button class="sound" type="button" hidden aria-pressed="false" aria-label="播放环境音乐：幻昼 · Shirfine" title="播放《幻昼》· Shirfine">
       <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </button>
+    <audio id="ambient-music" src="https://music.163.com/song/media/outer/url?id=28907016.mp3" preload="none" loop></audio>
   </header>
 
   <main id="home">
@@ -103,8 +104,8 @@
     <form method="dialog"><button class="dismiss" aria-label="关闭" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
     <img class="avatar" src="assets/avatar.webp" loading="lazy" alt="" width="74" height="74">
     <h2 id="profile-heading">你好，我是落尘up。</h2>
-    <p>我在郑州做 OceanBase 技术支持。以前写 Java 后端，总想看看 MyBatis 拼出了什么 SQL。现在排查慢 SQL，又常常翻回去看业务代码。</p>
-    <p>上大学时我在文学社写东西。后来写技术博客，又把这个习惯捡了回来。下班后的琐事，偶尔也会写进说说里。</p>
+    <p>我在郑州做 OceanBase 技术支持，也有 Java 后端开发经历。以前总想弄清 MyBatis 最终生成了什么 SQL；如今排查慢 SQL 时，我又常常顺着 SQL 回到业务代码里找原因。</p>
+    <p>工作之外，我把技术实践写进博客，也偶尔记下下班后的见闻和琐事。</p>
     <a class="more" href="https://blog.luochenup.cn/about">去博客读我的故事 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
   </dialog>
   <dialog id="contact" aria-labelledby="contact-heading">
