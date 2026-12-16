@@ -22,7 +22,7 @@ python3 -m http.server 4173 --directory dist
 - 构建命令 `npm run build`，输出目录 `dist`
 - 加速区域为全球可用区（不含中国大陆）
 
-推送到 `main` 后，EdgeOne 自动拉取、构建并发布。无需配置环境变量。静态图片和字体均由站点本地提供。
+推送到 `main` 后，GitHub Actions 会调用 EdgeOne 部署钩子，自动构建并发布生产站点。钩子地址保存在 GitHub Actions Secret `EDGEONE_DEPLOY_HOOK` 中；重建钩子时需同步更新该 Secret。EdgeOne 控制台中的生产环境也绑定 `main` 并开启了自动部署。静态图片和字体均由站点本地提供。
 
 环境音乐为 Shirfine 的《幻昼》（Illusionary Daytime），通过网易云音乐的公开播放入口提供，需要联网播放。页面不自动播放；点击右上角音乐按钮后开始循环播放，切到后台时暂停，返回后继续。音源配置在 `index.html` 的 `#ambient-music` 元素。
 
