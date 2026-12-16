@@ -1,0 +1,17 @@
+name: Deploy to EdgeOne
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger EdgeOne production deployment
+        env:
+          EDGEONE_DEPLOY_HOOK: ${{ secrets.EDGEONE_DEPLOY_HOOK }}
+        run: |
+          test -n "$EDGEONE_DEPLOY_HOOK"
+          curl --fail --silent --show-error --request POST "$EDGEONE_DEPLOY_HOOK"
