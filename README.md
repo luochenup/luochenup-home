@@ -29,3 +29,13 @@ python3 -m http.server 4173 --directory dist
 ## 维护
 
 文字、链接与元信息位于 `index.html`，布局与动画在 `style.css`，场景切换与交互在 `main.js`。背景图与分享图位于 `assets/`。字体授权见 `assets/NotoSansSC-OFL.txt`。
+
+## 背景摄影
+
+首页与 404 的三组风景已换为真实摄影作品，来源均为 Pexels，遵循 [Pexels License](https://www.pexels.com/license/)（可免费商用，无需署名；此处仍保留署名）：
+
+- 星环之夜（扎斯卡，印度）：[Vikash Singh](https://www.pexels.com/photo/lake-with-a-reflection-of-the-mountains-in-the-evening-24702428/)
+- 落日归途（湖畔暮色）：[Eray](https://www.pexels.com/photo/silhouette-of-mountain-near-a-lake-during-sunset-7500089/)
+- 极光雪境（冰岛）：[Gylfi Gylfason](https://www.pexels.com/photo/photo-of-aurora-borealis-during-night-time-5805395/)
+
+原图为 4500px 左右，按 `wide / ultra / tablet / phone` 四种画幅裁切并转 WebP；画面下方的小字与切换场景时的文字会同步显示摄影信息。更换照片时请同时更新 `index.html` 与 `main.js` 中的作者与来源链接。

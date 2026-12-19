@@ -27,10 +27,23 @@ document.addEventListener('visibilitychange', updateTime)
 const landscape = document.querySelector('.landscape')
 const switcher = document.querySelector('.switcher')
 const worlds = [
-  { id: 'orbit', title: '星环之夜' },
-  { id: 'dusk', title: '落日归途' },
-  { id: 'aurora', title: '极光雪境' },
+  {
+    id: 'orbit', title: '扎斯卡之夜', theme: '#080e23', place: '扎斯卡，印度', credit: 'Vikash Singh',
+    creditUrl: 'https://www.pexels.com/photo/lake-with-a-reflection-of-the-mountains-in-the-evening-24702428/',
+  },
+  {
+    id: 'dusk', title: '湖畔暮色', theme: '#1c1218', place: '', credit: 'Eray',
+    creditUrl: 'https://www.pexels.com/photo/silhouette-of-mountain-near-a-lake-during-sunset-7500089/',
+  },
+  {
+    id: 'aurora', title: '冰岛极光', theme: '#071820', place: '冰岛', credit: 'Gylfi Gylfason',
+    creditUrl: 'https://www.pexels.com/photo/photo-of-aurora-borealis-during-night-time-5805395/',
+  },
 ]
+const themeColor = document.querySelector('meta[name="theme-color"]')
+const plateNumber = document.querySelector('#plate-number')
+const platePlace = document.querySelector('#plate-place')
+const plateCredit = document.querySelector('#plate-credit')
 const sourcePicture = landscape.querySelector('picture')
 let current = sourcePicture
 let shown = 0
@@ -85,8 +98,15 @@ async function changeScene(step) {
   shown = requested
   pending = null
   root.dataset.world = world.id
+  themeColor?.setAttribute('content', world.theme)
   switcher.querySelector('.scene-name').textContent = world.title
-  switcher.querySelector('b').textContent = String(shown + 1).padStart(2, '0')
+  const number = String(shown + 1).padStart(2, '0')
+  switcher.querySelector('b').textContent = number
+  plateNumber.textContent = number
+  platePlace.textContent = world.place
+  platePlace.hidden = !world.place
+  plateCredit.textContent = '摄影 ' + world.credit
+  plateCredit.href = world.creditUrl
   switcher.removeAttribute('aria-busy')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) previous.remove()
   else setTimeout(() => previous.remove(), 850)

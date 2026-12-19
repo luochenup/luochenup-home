@@ -14,7 +14,10 @@
       color-scheme: dark;
       --edge: clamp(28px, 5.65vw, 150px);
       --vertical: clamp(24px, 4.65vh, 72px);
-      --accent: #aabdff;
+      --accent: #a9c9ff;
+      --tint: #a9c9ff;
+      --paper: #f4f7ff;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
       --muted: #c4cee5;
       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: #080e23;
@@ -40,10 +43,11 @@
     [hidden] { display: none !important; }
     .skip { position: fixed; left: var(--edge); top: 12px; z-index: 5; padding: 10px 18px; border-radius: 6px; background: #f9faff; color: #111931; transform: translateY(-160%); }
     .skip:focus { transform: none; }
-    .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at 72% 58%, #293668, #090f22 74%); }
+    .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at 72% 58%, #26334d, #070d19 74%); }
     .sky picture, .sky img { display: block; width: 100%; height: 100%; }
     .sky img { object-fit: cover; object-position: center; }
     .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0307188c, #050a1c61 38%, transparent 70%), linear-gradient(180deg, #04071775, transparent 22% 70%, #0205119e); }
+    .grain { position: absolute; inset: 0; opacity: .16; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); background-size: 180px 180px; mix-blend-mode: soft-light; }
     .masthead, footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .masthead { min-height: 44px; text-shadow: 0 2px 14px #04092366; }
     .brand { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; font: 700 22px/1 "Avenir Next", -apple-system, "Segoe UI", sans-serif; letter-spacing: -.7px; }
@@ -64,12 +68,12 @@
     nav a:hover::after { transform: scaleX(1); }
     main { flex: 1; display: flex; align-items: center; position: relative; min-width: 0; padding: clamp(46px, 7.2vh, 110px) 0 clamp(52px, 9vh, 130px) clamp(0px, 1.9vw, 56px); }
     .intro { width: min(100%, 610px); }
-    .eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; color: #b8c9f5; font-size: 11px; font-weight: 500; letter-spacing: .25em; }
+    .eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; color: var(--tint); font-size: 11px; font-weight: 500; letter-spacing: .2em; }
     .eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; opacity: .7; }
     h1 { display: flex; align-items: center; width: max-content; margin: 0 0 14px -9px; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: clamp(134px, 14.8vw, 222px); font-weight: 600; line-height: 1.09; letter-spacing: -.075em; }
-    .zero { display: inline-block; position: relative; margin: 0 .015em 0 .045em; color: #aebdff; background: linear-gradient(145deg, #a8dcff 12%, #9dacf6 50%, #c5a2f1 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .zero::after { content: ""; position: absolute; width: 138%; height: 24%; left: -18%; top: 43%; border: 1px solid #c3d1ff96; border-top-color: #a4c4ff42; border-radius: 50%; transform: rotate(-29deg); box-shadow: 0 1px 0 #d9c8ff16; }
-    h2 { margin: 0 0 15px; font-size: clamp(25px, 2.45vw, 37px); font-weight: 550; line-height: 1.5; letter-spacing: .025em; }
+    .zero { display: inline-block; position: relative; margin: 0 .015em 0 .045em; color: var(--tint); }
+    .zero::after { content: ""; position: absolute; width: 138%; height: 24%; left: -18%; top: 43%; border: 1px solid #c3d1ff70; border-top-color: #a4c4ff30; border-radius: 50%; transform: rotate(-29deg); box-shadow: 0 1px 0 #d9c8ff10; }
+    h2 { margin: 0 0 15px; font-family: var(--serif); font-size: clamp(25px, 2.45vw, 37px); font-weight: 500; line-height: 1.5; letter-spacing: .03em; }
     .description { margin: 0; color: #cbd4e9; font-size: 14px; line-height: 1.95; letter-spacing: .055em; }
     .coordinate { display: flex; align-items: center; gap: 9px; min-width: 0; max-width: 400px; margin: 23px 0 29px; color: #b6c3e0; font-size: 11px; }
     .coordinate .icon { width: 14px; height: 14px; opacity: .85; }
@@ -77,10 +81,10 @@
     .coordinate .separator { height: 11px; width: 1px; margin: 0 3px; background: #a6b7df40; flex: 0 0 auto; }
     .path { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ced7eb; font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; unicode-bidi: isolate; }
     .actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
-    .primary { display: inline-flex; align-items: center; justify-content: center; gap: 33px; min-height: 52px; padding: 0 25px 0 28px; border: 1px solid #fff; border-radius: 999px; background: #f9faff; color: #111931; font-size: 14px; font-weight: 600; transition: background .2s, box-shadow .2s, transform .2s; }
-    .primary:hover { background: #e6ecff; box-shadow: 0 5px 26px #b7c5ff2b; transform: translateY(-2px); }
+    .primary { display: inline-flex; align-items: center; justify-content: center; gap: 30px; min-height: 50px; padding: 0 23px 0 26px; border: 1px solid #fff; border-radius: 999px; background: var(--paper); color: #101829; font-size: 14px; font-weight: 550; letter-spacing: .04em; box-shadow: inset 0 1px 0 #fff, 0 10px 28px -12px #020817cc; transition: box-shadow .2s, transform .25s; }
+    .primary:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 32px -12px #020817e0; transform: translateY(-2px); }
     .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; color: #e6ebfa; font-size: 13px; }
-    .secondary .icon { width: 17px; height: 17px; color: #aabdff; transition: transform .2s; }
+    .secondary .icon { width: 17px; height: 17px; color: var(--tint); transition: transform .2s; }
     .secondary:hover .icon { transform: translate(2px, -2px); }
     .icon { display: inline-block; width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 15px 0 -11px; padding: 0; border: 0; background: transparent; color: #c4cee5; font-size: 12px; cursor: pointer; }
@@ -90,7 +94,7 @@
     .sky-note::before { content: ""; width: 1px; height: 34px; margin: 0 7px 16px 0; background: linear-gradient(transparent, #dbe2ff80); }
     .sky-note span { margin-top: 6px; color: #aebbd7; font-size: 9px; letter-spacing: .2em; }
     footer { min-height: 26px; color: #c4cee5; font-size: 11px; letter-spacing: .06em; }
-    .motto { margin: 0; }
+    .motto { margin: 0; font-family: var(--serif); letter-spacing: .14em; }
     .scene { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
     .scene .star { display: inline-block; width: 13px; height: 13px; color: #d2dafa; }
     .scene .rule { width: 34px; height: 1px; background: #b5c5ea42; }
@@ -179,6 +183,7 @@
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
   <div class="sky" aria-hidden="true">
+    <div class="grain"></div>
     <picture>
       <source media="(max-aspect-ratio: 4/5)" srcset="/assets/orbit-phone.webp">
       <source media="(max-aspect-ratio: 5/4)" srcset="/assets/orbit-tablet.webp">
@@ -197,7 +202,7 @@
   </header>
   <main id="main" tabindex="-1">
     <div class="intro">
-      <p class="eyebrow" lang="en">A LITTLE LOST, STILL EXPLORING</p>
+      <p class="eyebrow">404 · 这一页不在星图上</p>
       <h1 aria-label="404"><span aria-hidden="true">4</span><span class="zero" aria-hidden="true">0</span><span aria-hidden="true">4</span></h1>
       <h2>你似乎，偏离了星轨。</h2>
       <p class="description">这片星域还没有你要找的页面。<br>不妨沿着星光，回到出发的地方。</p>
@@ -215,7 +220,7 @@
   </main>
   <footer>
     <p class="motto">愿你我都做，生活的高手。</p>
-    <div class="scene"><svg class="star icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 7-3 10-10 10 7 0 10 3 10 10 0-7 3-10 10-10C15 12 12 9 12 2Z"/></svg><span>星环之夜</span><span class="rule" aria-hidden="true"></span><span class="number" aria-hidden="true">HOME / 404</span></div>
+    <div class="scene"><svg class="star icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 7-3 10-10 10 7 0 10 3 10 10 0-7 3-10 10-10C15 12 12 9 12 2Z"/></svg><span>扎斯卡之夜</span><span class="rule" aria-hidden="true"></span><span class="number" aria-hidden="true">HOME / 404</span></div>
   </footer>
   <script>(function initializeHomeNotFound() {
 	const path = document.getElementById('lost-path')
