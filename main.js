@@ -9,7 +9,7 @@ function notify(message) {
   noticeTimer = setTimeout(() => { notice.textContent = '' }, 3200)
 }
 
-// Keep the time local to Zhengzhou, even when the visitor is overseas.
+// Show Beijing time, wherever the visitor happens to be.
 const clock = document.querySelector('#clock')
 const localTime = new Intl.DateTimeFormat('zh-CN', {
   timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
@@ -26,18 +26,39 @@ document.addEventListener('visibilitychange', updateTime)
 
 const landscape = document.querySelector('.landscape')
 const switcher = document.querySelector('.switcher')
+// Each name carries a content hash that scripts/build.mjs adds at build time.
+// The source <picture> above and these paths must therefore both be in index.html/main.js
+// with plain names: the build rewrites every one of them to the fingerprinted version.
 const worlds = [
   {
     id: 'orbit', title: '扎斯卡之夜', theme: '#080e23', place: '扎斯卡，印度', credit: 'Vikash Singh',
     creditUrl: 'https://www.pexels.com/photo/lake-with-a-reflection-of-the-mountains-in-the-evening-24702428/',
+    images: {
+      phone: 'assets/orbit-phone.webp',
+      tablet: 'assets/orbit-tablet.webp',
+      ultra: 'assets/orbit-ultra.webp',
+      wide: 'assets/orbit-wide.webp',
+    },
   },
   {
     id: 'dusk', title: '湖畔暮色', theme: '#1c1218', place: '', credit: 'Eray',
     creditUrl: 'https://www.pexels.com/photo/silhouette-of-mountain-near-a-lake-during-sunset-7500089/',
+    images: {
+      phone: 'assets/dusk-phone.webp',
+      tablet: 'assets/dusk-tablet.webp',
+      ultra: 'assets/dusk-ultra.webp',
+      wide: 'assets/dusk-wide.webp',
+    },
   },
   {
     id: 'aurora', title: '冰岛极光', theme: '#071820', place: '冰岛', credit: 'Gylfi Gylfason',
     creditUrl: 'https://www.pexels.com/photo/photo-of-aurora-borealis-during-night-time-5805395/',
+    images: {
+      phone: 'assets/aurora-phone.webp',
+      tablet: 'assets/aurora-tablet.webp',
+      ultra: 'assets/aurora-ultra.webp',
+      wide: 'assets/aurora-wide.webp',
+    },
   },
 ]
 const themeColor = document.querySelector('meta[name="theme-color"]')
@@ -51,18 +72,19 @@ let requested = 0
 let pending
 
 // Reuse the same art-direction breakpoints without downloading the other sizes.
-function pictureFor(id) {
+// The crop is taken from the markup so the source and script never drift apart.
+function pictureFor(world) {
   const picture = document.createElement('picture')
   picture.className = 'scene'
   for (const original of sourcePicture.querySelectorAll('source')) {
     const source = original.cloneNode()
-    source.srcset = original.srcset.replace('orbit-', id + '-')
+    source.srcset = world.images[original.dataset.crop]
     picture.append(source)
   }
   const img = new Image()
   img.alt = ''
   picture.append(img)
-  img.src = sourcePicture.querySelector('img').getAttribute('src').replace('orbit-', id + '-')
+  img.src = world.images.wide
   return picture
 }
 
@@ -74,7 +96,7 @@ async function changeScene(step) {
   if (shown === requested) return
 
   const world = worlds[requested]
-  const picture = pictureFor(world.id)
+  const picture = pictureFor(world)
   pending = picture
   switcher.setAttribute('aria-busy', 'true')
   landscape.append(picture)

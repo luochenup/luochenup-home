@@ -2,7 +2,7 @@
   font-family: LandingName;
   font-weight: 800;
   font-display: swap;
-  src: url("assets/name.woff2") format("woff2");
+  src: url("/assets/name.woff2") format("woff2");
   unicode-range: U+843D,U+5C18;
 }
 

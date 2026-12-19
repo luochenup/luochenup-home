@@ -13,6 +13,8 @@ python3 -m http.server 4173 --directory dist
 
 构建输出位于 `dist/`，包含首页、独立 404 页、EdgeOne 响应头配置与站点资源。正式站点由 EdgeOne 绑定 `luochenup.cn`，博客仍在 `blog.luochenup.cn`。
 
+构建会为 `assets/` 下的每个文件追加内容哈希（例如 `orbit-wide.5d99082035.webp`），并自动重写 `index.html`、`404.html`、`style.css`、`main.js` 里的引用；`style.css` 与 `main.js` 也会以哈希文件名输出到 `assets/`。所以资源内容一变 URL 就变，`/assets/*` 可以长期使用 `immutable` 缓存，而 `index.html` 每次都重新校验。修改图片后直接重新构建即可，无需手动改文件名或加版本参数；如果引用了不存在的资源，构建会直接报错。
+
 ## EdgeOne Makers
 
 - Git 仓库 `luochenup/luochenup-home`，生产分支 `main`
@@ -28,7 +30,7 @@ python3 -m http.server 4173 --directory dist
 
 ## 维护
 
-文字、链接与元信息位于 `index.html`，布局与动画在 `style.css`，场景切换与交互在 `main.js`。背景图与分享图位于 `assets/`。字体授权见 `assets/NotoSansSC-OFL.txt`。
+文字、链接与元信息位于 `index.html`，布局与动画在 `style.css`，场景切换与交互在 `main.js`。背景图与分享图位于 `assets/`。字体授权见 `assets/NotoSansSC-OFL.txt`。切换场景用的图片路径写在 `main.js` 的 `worlds[].images` 中（与 `index.html` 的 `data-crop` 一一对应），同样写普通文件名，由构建统一改写为哈希路径。
 
 ## 背景摄影
 
