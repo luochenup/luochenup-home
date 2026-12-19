@@ -60,6 +60,8 @@ const page = replaceRequired(html, 'src="main.js"', `src="assets/${jsName}"`, 'i
 writeFileSync(join(output, 'index.html'), page);
 writeFileSync(join(output, '404.html'), notFound);
 writeFileSync(join(output, 'edgeone.json'), readFileSync(join(root, 'edgeone.json')));
+// Twikoo loads this emoji table from the root domain (EMOTION_CDN=https://luochenup.cn/owo.json).
+writeFileSync(join(output, 'owo.json'), readFileSync(join(root, 'owo.json')));
 
 // 3. Fail the build instead of shipping a dangling or unhashed asset reference.
 for (const [file, text] of [
