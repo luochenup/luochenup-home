@@ -1,118 +1,391 @@
 {
-  "颜文字": {
-    "type": "emoticon",
+  "猫猫": {
+    "type": "image",
     "container": [
       {
-        "icon": "OωO",
-        "text": "Author: DIYgod"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-shock-3f201ea5.webp\" alt=\"猫猫震惊\">",
+        "text": "猫猫震惊"
       },
       {
-        "icon": "|´・ω・)ノ",
-        "text": "Hi"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-cold-7a666b37.webp\" alt=\"猫猫凉了\">",
+        "text": "猫猫凉了"
       },
       {
-        "icon": "ヾ(≧∇≦*)ゝ",
-        "text": "开心"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-lie-ee09db6c.webp\" alt=\"猫猫瘫会儿\">",
+        "text": "猫猫瘫会儿"
       },
       {
-        "icon": "(☆ω☆)",
-        "text": "星星眼"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-question-87dc29aa.webp\" alt=\"猫猫问号\">",
+        "text": "猫猫问号"
       },
       {
-        "icon": "（╯‵□′）╯︵┴─┴",
-        "text": "掀桌"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-paws-9352c0b4.webp\" alt=\"猫猫揣手手\">",
+        "text": "猫猫揣手手"
       },
       {
-        "icon": "￣﹃￣",
-        "text": "流口水"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-tilt-cafb9e3c.webp\" alt=\"猫猫歪头\">",
+        "text": "猫猫歪头"
       },
       {
-        "icon": "(/ω＼)",
-        "text": "捂脸"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-okay-4e83e6e3.webp\" alt=\"猫猫行叭\">",
+        "text": "猫猫行叭"
       },
       {
-        "icon": "∠( ᐛ 」∠)＿",
-        "text": "给跪"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-sleepy-038f25b7.webp\" alt=\"猫猫不想起床\">",
+        "text": "猫猫不想起床"
       },
       {
-        "icon": "(๑•̀ㅁ•́ฅ)",
-        "text": "Hi"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-please-df19424f.webp\" alt=\"猫猫求求\">",
+        "text": "猫猫求求"
       },
       {
-        "icon": "→_→",
-        "text": "斜眼"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-tears-50753d64.webp\" alt=\"猫猫猛虎落泪\">",
+        "text": "猫猫猛虎落泪"
       },
       {
-        "icon": "୧(๑•̀⌄•́๑)૭",
-        "text": "加油"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-heart-cabe021d.webp\" alt=\"猫猫比心\">",
+        "text": "猫猫比心"
       },
       {
-        "icon": "٩(ˊᗜˋ*)و",
-        "text": "有木有WiFi"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-weak-75f9f474.webp\" alt=\"猫猫弱小无助\">",
+        "text": "猫猫弱小无助"
       },
       {
-        "icon": "(ノ°ο°)ノ",
-        "text": "前方高能预警"
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-pressure-b00c5084.webp\" alt=\"猫猫感到鸭力\">",
+        "text": "猫猫感到鸭力"
       },
       {
-        "icon": "(´இ皿இ｀)",
-        "text": "我从未见过如此厚颜无耻之人"
-      },
-      {
-        "icon": "⌇●﹏●⌇",
-        "text": "吓死宝宝惹"
-      },
-      {
-        "icon": "(ฅ´ω`ฅ)",
-        "text": "已阅留爪"
-      },
-      {
-        "icon": "(╯°A°)╯︵○○○",
-        "text": "去吧大师球"
-      },
-      {
-        "icon": "φ(￣∇￣o)",
-        "text": "太萌惹"
-      },
-      {
-        "icon": "ヾ(´･ ･｀｡)ノ\"",
-        "text": "咦咦咦"
-      },
-      {
-        "icon": "( ง ᵒ̌皿ᵒ̌)ง⁼³₌₃",
-        "text": "气呼呼"
-      },
-      {
-        "icon": "(ó﹏ò｡)",
-        "text": "我受到了惊吓"
-      },
-      {
-        "icon": "Σ(っ °Д °;)っ",
-        "text": "什么鬼"
-      },
-      {
-        "icon": "( ,,´･ω･)ﾉ\"(´っω･｀｡)",
-        "text": "摸摸头"
-      },
-      {
-        "icon": "╮(╯▽╰)╭ ",
-        "text": "无奈"
-      },
-      {
-        "icon": "o(*////▽////*)q ",
-        "text": "脸红"
-      },
-      {
-        "icon": "＞﹏＜",
-        "text": ""
-      },
-      {
-        "icon": "( ๑´•ω•) \"(ㆆᴗㆆ)",
-        "text": ""
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/cat/cat-happy-a4686098.webp\" alt=\"猫猫美滋滋\">",
+        "text": "猫猫美滋滋"
       }
     ]
   },
-  "Emoji": {
+  "猫和老鼠": {
+    "type": "image",
+    "container": [
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-heart-dcdc2658.webp\" alt=\"汤姆比心\">",
+        "text": "汤姆比心"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-done-6a5f0ed5.webp\" alt=\"汤姆生无可恋\">",
+        "text": "汤姆生无可恋"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-excuse-e6359a12.webp\" alt=\"汤姆打扰了\">",
+        "text": "汤姆打扰了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-shock-2ca6a133.webp\" alt=\"汤姆十脸震惊\">",
+        "text": "汤姆十脸震惊"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-coax-79a031c3.webp\" alt=\"汤姆快哄我\">",
+        "text": "汤姆快哄我"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-smile-297357cb.webp\" alt=\"汤姆礼貌微笑\">",
+        "text": "汤姆礼貌微笑"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-idea-a3364232.webp\" alt=\"汤姆大胆想法\">",
+        "text": "汤姆大胆想法"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-noway-2c068267.webp\" alt=\"汤姆没办法\">",
+        "text": "汤姆没办法"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-run-02e06b02.webp\" alt=\"汤姆溜了\">",
+        "text": "汤姆溜了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-work-ed920c08.webp\" alt=\"汤姆认真工作\">",
+        "text": "汤姆认真工作"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-like-d231f041.webp\" alt=\"汤姆求点赞\">",
+        "text": "汤姆求点赞"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-peek-11344bc8.webp\" alt=\"汤姆偷看\">",
+        "text": "汤姆偷看"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-observe-b5d872ff.webp\" alt=\"汤姆暗中观察\">",
+        "text": "汤姆暗中观察"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-flower-41069d7c.webp\" alt=\"汤姆送花\">",
+        "text": "汤姆送花"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-surprise-8f026be0.webp\" alt=\"汤姆没想到\">",
+        "text": "汤姆没想到"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-clap-e19ff179.webp\" alt=\"汤姆鼓掌\">",
+        "text": "汤姆鼓掌"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/tom/tom-night-94a7df5f.webp\" alt=\"汤姆晚安\">",
+        "text": "汤姆晚安"
+      }
+    ]
+  },
+  "熊猫头": {
+    "type": "image",
+    "container": [
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-knock-2c75c37b.webp\" alt=\"熊猫敲桌\">",
+        "text": "熊猫敲桌"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-happy-a74dec77.webp\" alt=\"熊猫快乐\">",
+        "text": "熊猫快乐"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-meh-bf4a633b.webp\" alt=\"熊猫不过如此\">",
+        "text": "熊猫不过如此"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-hint-a32124fd.webp\" alt=\"熊猫暗示\">",
+        "text": "熊猫暗示"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-pat-2753d4b1.webp\" alt=\"熊猫摸头\">",
+        "text": "熊猫摸头"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-plus1-6d50d448.webp\" alt=\"熊猫加1\">",
+        "text": "熊猫加1"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-workq-597d417e.webp\" alt=\"熊猫搬砖问号\">",
+        "text": "熊猫搬砖问号"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-next-70d6cbe3.webp\" alt=\"熊猫下次还敢\">",
+        "text": "熊猫下次还敢"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-speechless-2b2faf12.webp\" alt=\"熊猫无语\">",
+        "text": "熊猫无语"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-shock-b623594f.webp\" alt=\"熊猫震惊\">",
+        "text": "熊猫震惊"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-strong-bd800768.webp\" alt=\"熊猫强者世界\">",
+        "text": "熊猫强者世界"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-sad-a9c91881.webp\" alt=\"熊猫委屈\">",
+        "text": "熊猫委屈"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-fish-fc76380e.webp\" alt=\"熊猫摸鱼\">",
+        "text": "熊猫摸鱼"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-think-ae8b6eb4.webp\" alt=\"熊猫想想\">",
+        "text": "熊猫想想"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-water-2b115b18.webp\" alt=\"熊猫喝水\">",
+        "text": "熊猫喝水"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/panda/panda-yeah-ca72aebc.webp\" alt=\"熊猫耶\">",
+        "text": "熊猫耶"
+      }
+    ]
+  },
+  "打工人": {
+    "type": "image",
+    "container": [
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-think-437d8ab4.webp\" alt=\"负鼠深度思考\">",
+        "text": "负鼠深度思考"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-received-aafa11be.webp\" alt=\"负鼠收到办不到\">",
+        "text": "负鼠收到办不到"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-slow-c7d38c3a.webp\" alt=\"负鼠慢慢急\">",
+        "text": "负鼠慢慢急"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-smile-177a4158.webp\" alt=\"负鼠职业假笑\">",
+        "text": "负鼠职业假笑"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-play-883cda5d.webp\" alt=\"负鼠只想玩\">",
+        "text": "负鼠只想玩"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-fulltime-07510a88.webp\" alt=\"负鼠转正了\">",
+        "text": "负鼠转正了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-read-045c6f72.webp\" alt=\"负鼠已读细品\">",
+        "text": "负鼠已读细品"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-lock-f470b174.webp\" alt=\"负鼠锁老板\">",
+        "text": "负鼠锁老板"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-cool-29d50bca.webp\" alt=\"负鼠前途凉快\">",
+        "text": "负鼠前途凉快"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-taboo-490bb4ca.webp\" alt=\"负鼠最忌讳这行\">",
+        "text": "负鼠最忌讳这行"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-monday-b0716cec.webp\" alt=\"负鼠又到周一\">",
+        "text": "负鼠又到周一"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-token-25d7eb68.webp\" alt=\"负鼠不费token\">",
+        "text": "负鼠不费token"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-simple-12397c2c.webp\" alt=\"负鼠简单不做\">",
+        "text": "负鼠简单不做"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-tea-873e2b3a.webp\" alt=\"负鼠蜜雪冰城\">",
+        "text": "负鼠蜜雪冰城"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-date-60885f4a.webp\" alt=\"负鼠约会是什么\">",
+        "text": "负鼠约会是什么"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/opossum/opossum-fine-57e2843e.webp\" alt=\"负鼠我没事\">",
+        "text": "负鼠我没事"
+      }
+    ]
+  },
+  "程序员": {
+    "type": "image",
+    "container": [
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-after-afd27a31.webp\" alt=\"码农写完再玩\">",
+        "text": "码农写完再玩"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-bug-48dfadd4.webp\" alt=\"码农不改BUG\">",
+        "text": "码农不改BUG"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-hair-41ee1efe.webp\" alt=\"码农剪完再修\">",
+        "text": "码农剪完再修"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-throw-55acc593.webp\" alt=\"码农扔BUG\">",
+        "text": "码农扔BUG"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-cold-5b07aed3.webp\" alt=\"码农头冷\">",
+        "text": "码农头冷"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-wake-466e6e86.webp\" alt=\"码农该写代码了\">",
+        "text": "码农该写代码了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-tears-0abfd1e3.webp\" alt=\"码农没技术的泪\">",
+        "text": "码农没技术的泪"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-fixing-23179d20.webp\" alt=\"码农在改\">",
+        "text": "码农在改"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-stars-da085b15.webp\" alt=\"码农Star皆空\">",
+        "text": "码农Star皆空"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-bald-c10764b7.webp\" alt=\"码农挺秃然\">",
+        "text": "码农挺秃然"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-excited-0720d6c4.webp\" alt=\"码农内心Excited\">",
+        "text": "码农内心Excited"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-scared-c2d0099e.webp\" alt=\"码农吓出BUG\">",
+        "text": "码农吓出BUG"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-writing-a05ba519.webp\" alt=\"码农写bug呢\">",
+        "text": "码农写bug呢"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-back-d9293000.webp\" alt=\"码农回来写代码\">",
+        "text": "码农回来写代码"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-poison-646b2952.webp\" alt=\"码农代码下毒\">",
+        "text": "码农代码下毒"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/coder/coder-really-a0290ccb.webp\" alt=\"码农真的假的\">",
+        "text": "码农真的假的"
+      }
+    ]
+  },
+  "小黄鸭": {
+    "type": "image",
+    "container": [
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-happy-cf9a43e5.webp\" alt=\"鸭鸭今天开心\">",
+        "text": "鸭鸭今天开心"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-full-d525661b.webp\" alt=\"鸭鸭吃撑了\">",
+        "text": "鸭鸭吃撑了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-doing-981bd220.webp\" alt=\"鸭鸭在干嘛\">",
+        "text": "鸭鸭在干嘛"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-play-ade59396.webp\" alt=\"鸭鸭带我玩\">",
+        "text": "鸭鸭带我玩"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-kiss-9c3e55c3.webp\" alt=\"鸭鸭亲一口\">",
+        "text": "鸭鸭亲一口"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-offwork-9c27fa0a.webp\" alt=\"鸭鸭刚下班\">",
+        "text": "鸭鸭刚下班"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-sorry-99fa6232.webp\" alt=\"鸭鸭对不起\">",
+        "text": "鸭鸭对不起"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-go-caf7e867.webp\" alt=\"鸭鸭冲\">",
+        "text": "鸭鸭冲"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-oops-8adeb007.webp\" alt=\"鸭鸭翻车了\">",
+        "text": "鸭鸭翻车了"
+      },
+      {
+        "icon": "<img class=\"tk-owo-preview\" src=\"/stickers/duck/duck-tired-b765eadb.webp\" alt=\"鸭鸭不想加油\">",
+        "text": "鸭鸭不想加油"
+      }
+    ]
+  },
+  "常用 Emoji": {
     "type": "emoji",
     "container": [
       {
@@ -120,11 +393,7 @@
         "text": ""
       },
       {
-        "icon": "😀",
-        "text": ""
-      },
-      {
-        "icon": "😅",
+        "icon": "🤣",
         "text": ""
       },
       {
@@ -132,15 +401,11 @@
         "text": ""
       },
       {
-        "icon": "🙂",
+        "icon": "🥹",
         "text": ""
       },
       {
-        "icon": "🙃",
-        "text": ""
-      },
-      {
-        "icon": "😌",
+        "icon": "🥰",
         "text": ""
       },
       {
@@ -148,7 +413,11 @@
         "text": ""
       },
       {
-        "icon": "😘 ",
+        "icon": "🤩",
+        "text": ""
+      },
+      {
+        "icon": "😘",
         "text": ""
       },
       {
@@ -156,7 +425,11 @@
         "text": ""
       },
       {
-        "icon": "😝",
+        "icon": "🤔",
+        "text": ""
+      },
+      {
+        "icon": "🤨",
         "text": ""
       },
       {
@@ -164,31 +437,11 @@
         "text": ""
       },
       {
-        "icon": "😒",
+        "icon": "😎",
         "text": ""
       },
       {
-        "icon": "🙄",
-        "text": ""
-      },
-      {
-        "icon": "😳 ",
-        "text": ""
-      },
-      {
-        "icon": "😡",
-        "text": ""
-      },
-      {
-        "icon": "😔",
-        "text": ""
-      },
-      {
-        "icon": "😫",
-        "text": ""
-      },
-      {
-        "icon": "😱",
+        "icon": "🥳",
         "text": ""
       },
       {
@@ -196,55 +449,63 @@
         "text": ""
       },
       {
-        "icon": "💩",
+        "icon": "😢",
         "text": ""
       },
       {
-        "icon": "👻",
+        "icon": "😅",
         "text": ""
       },
       {
-        "icon": "🙌",
+        "icon": "😬",
         "text": ""
       },
       {
-        "icon": "🖕",
+        "icon": "😱",
         "text": ""
       },
       {
-        "icon": "👍",
+        "icon": "😤",
         "text": ""
       },
       {
-        "icon": "👫",
+        "icon": "😡",
         "text": ""
       },
       {
-        "icon": "👬",
+        "icon": "🥺",
         "text": ""
       },
       {
-        "icon": "👭",
+        "icon": "😴",
         "text": ""
       },
       {
-        "icon": "🌚",
+        "icon": "🤯",
         "text": ""
       },
       {
-        "icon": "🌝",
+        "icon": "🫠",
         "text": ""
       },
       {
-        "icon": "🙈",
+        "icon": "🙃",
         "text": ""
       },
       {
-        "icon": "💊",
+        "icon": "😇",
         "text": ""
       },
       {
-        "icon": "😶",
+        "icon": "🤗",
+        "text": ""
+      },
+      {
+        "icon": "🤭",
+        "text": ""
+      },
+      {
+        "icon": "😋",
         "text": ""
       },
       {
@@ -252,15 +513,63 @@
         "text": ""
       },
       {
-        "icon": "🍦",
+        "icon": "👍",
         "text": ""
       },
       {
-        "icon": "🍉",
+        "icon": "👏",
         "text": ""
       },
       {
-        "icon": "😣",
+        "icon": "🙌",
+        "text": ""
+      },
+      {
+        "icon": "💪",
+        "text": ""
+      },
+      {
+        "icon": "🤝",
+        "text": ""
+      },
+      {
+        "icon": "🫶",
+        "text": ""
+      },
+      {
+        "icon": "❤️",
+        "text": ""
+      },
+      {
+        "icon": "🔥",
+        "text": ""
+      },
+      {
+        "icon": "✨",
+        "text": ""
+      },
+      {
+        "icon": "🎉",
+        "text": ""
+      },
+      {
+        "icon": "💯",
+        "text": ""
+      },
+      {
+        "icon": "🌟",
+        "text": ""
+      },
+      {
+        "icon": "🥂",
+        "text": ""
+      },
+      {
+        "icon": "☕",
+        "text": ""
+      },
+      {
+        "icon": "🌙",
         "text": ""
       }
     ]
