@@ -21,6 +21,7 @@ function updateTime() {
   clock.textContent = localTime.format(new Date())
   clockTimer = setTimeout(updateTime, 1000 - Date.now() % 1000)
 }
+clock.parentElement.hidden = false
 updateTime()
 document.addEventListener('visibilitychange', updateTime)
 
@@ -31,7 +32,7 @@ const switcher = document.querySelector('.switcher')
 // with plain names: the build rewrites every one of them to the fingerprinted version.
 const worlds = [
   {
-    id: 'orbit', title: '扎斯卡之夜', theme: '#080e23', place: '扎斯卡，印度', credit: 'Vikash Singh',
+    id: 'orbit', title: '扎斯卡之夜', theme: '#080e23', credit: 'Vikash Singh',
     creditUrl: 'https://www.pexels.com/photo/lake-with-a-reflection-of-the-mountains-in-the-evening-24702428/',
     images: {
       phone: 'assets/orbit-phone.webp',
@@ -41,7 +42,7 @@ const worlds = [
     },
   },
   {
-    id: 'dusk', title: '湖畔暮色', theme: '#1c1218', place: '', credit: 'Eray',
+    id: 'dusk', title: '湖畔暮色', theme: '#1c1218', credit: 'Eray',
     creditUrl: 'https://www.pexels.com/photo/silhouette-of-mountain-near-a-lake-during-sunset-7500089/',
     images: {
       phone: 'assets/dusk-phone.webp',
@@ -51,7 +52,7 @@ const worlds = [
     },
   },
   {
-    id: 'aurora', title: '冰岛极光', theme: '#071820', place: '冰岛', credit: 'Gylfi Gylfason',
+    id: 'aurora', title: '冰岛极光', theme: '#071820', credit: 'Gylfi Gylfason',
     creditUrl: 'https://www.pexels.com/photo/photo-of-aurora-borealis-during-night-time-5805395/',
     images: {
       phone: 'assets/aurora-phone.webp',
@@ -62,8 +63,9 @@ const worlds = [
   },
 ]
 const themeColor = document.querySelector('meta[name="theme-color"]')
-const plateNumber = document.querySelector('#plate-number')
-const platePlace = document.querySelector('#plate-place')
+const sceneName = document.querySelector('.scene-name')
+const sceneNumber = document.querySelector('.count b')
+const thumbnails = [...switcher.querySelectorAll('[data-scene]')]
 const plateCredit = document.querySelector('#plate-credit')
 const sourcePicture = landscape.querySelector('picture')
 let current = sourcePicture
@@ -78,7 +80,7 @@ function pictureFor(world) {
   picture.className = 'scene'
   for (const original of sourcePicture.querySelectorAll('source')) {
     const source = original.cloneNode()
-    source.srcset = world.images[original.dataset.crop]
+    source.srcset = world.images[original.dataset.crop] ?? world.images.phone
     picture.append(source)
   }
   const img = new Image()
@@ -88,8 +90,12 @@ function pictureFor(world) {
   return picture
 }
 
-async function changeScene(step) {
-  requested = (requested + step + worlds.length) % worlds.length
+function changeScene(step) {
+  showScene((requested + step + worlds.length) % worlds.length)
+}
+
+async function showScene(index) {
+  requested = index
   pending?.remove()
   pending = null
   switcher.removeAttribute('aria-busy')
@@ -121,24 +127,46 @@ async function changeScene(step) {
   pending = null
   root.dataset.world = world.id
   themeColor?.setAttribute('content', world.theme)
-  switcher.querySelector('.scene-name').textContent = world.title
-  const number = String(shown + 1).padStart(2, '0')
-  switcher.querySelector('b').textContent = number
-  plateNumber.textContent = number
-  platePlace.textContent = world.place
-  platePlace.hidden = !world.place
-  plateCredit.textContent = '摄影 ' + world.credit
-  plateCredit.href = world.creditUrl
+  sceneName.textContent = world.title
+  sceneNumber.textContent = String(shown + 1).padStart(2, '0')
+  for (const button of thumbnails) {
+    button.setAttribute('aria-pressed', String(button.dataset.scene === world.id))
+  }
+  plateCredit.hidden = !world.credit
+  if (world.credit) {
+    plateCredit.textContent = '摄影 ' + world.credit
+    plateCredit.href = world.creditUrl
+  }
   switcher.removeAttribute('aria-busy')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) previous.remove()
   else setTimeout(() => previous.remove(), 850)
 }
 
+const focusMode = document.querySelector('.focus-mode')
+function setFocusMode(enabled) {
+  document.body.classList.toggle('immersive', enabled)
+  const label = enabled ? '返回主页' : '只看风景'
+  focusMode.title = label
+  focusMode.setAttribute('aria-label', label)
+  focusMode.setAttribute('aria-pressed', String(enabled))
+  focusMode.querySelector('use').setAttribute('href', enabled ? '#close' : '#expand')
+}
+focusMode.hidden = false
+focusMode.addEventListener('click', () => setFocusMode(!document.body.classList.contains('immersive')))
+
 switcher.hidden = false
+for (const button of thumbnails) {
+  const index = worlds.findIndex(world => world.id === button.dataset.scene)
+  button.addEventListener('click', () => showScene(index))
+}
 switcher.querySelector('.prev').addEventListener('click', () => changeScene(-1))
 switcher.querySelector('.next').addEventListener('click', () => changeScene(1))
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || document.querySelector('dialog[open]')) return
+  if (event.key === 'Escape' && document.body.classList.contains('immersive')) {
+    setFocusMode(false)
+    focusMode.focus()
+  }
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault()
     changeScene(event.key === 'ArrowRight' ? 1 : -1)

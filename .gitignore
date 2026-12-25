@@ -3,3 +3,10 @@ node_modules/
 .DS_Store
 
 .idea/
+.blogops/
+.vercel/
+.edgeone/
+.env*
+*.log
+*.pem
+*.key

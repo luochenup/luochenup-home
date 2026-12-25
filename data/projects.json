@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "blog-platform-template",
+    "name": "博客发布台",
+    "englishName": "Blog Platform",
+    "category": "博客工具",
+    "featured": true,
+    "summary": "在浏览器里写 Markdown、管理配图，预演通过后再用 Git 发布到自己的博客。",
+    "details": "为文件型博客设计。发布时先保存一份源码快照，在临时目录里检查和构建。这时你可以接着写，新改动会留到下次发布。",
+    "stack": ["Java 21", "Spring Boot", "Git"],
+    "repo": "https://github.com/luochenup/blog-platform-template",
+    "releases": "https://github.com/luochenup/blog-platform-template/releases/latest",
+    "issues": "https://github.com/luochenup/blog-platform-template/issues",
+    "note": "Mac 版适用于 Apple 芯片，自带 Java，尚未签名和公证。JAR 版需要 Java 21 或更高版本。",
+    "shots": [
+      {
+        "asset": "blog-platform-editor.webp",
+        "label": "文章编辑",
+        "alt": "博客发布台的 Markdown 编辑器与文章预览界面",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "asset": "blog-platform-publish.webp",
+        "label": "发布预演",
+        "alt": "发布中心显示隔离预演的任务进度与执行结果",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "articles": [
+      {
+        "title": "一次真实博客联调记录",
+        "teaser": "为什么构建成功，发布却失败了？",
+        "url": "https://blog.luochenup.cn/typora"
+      }
+    ]
+  }
+]
