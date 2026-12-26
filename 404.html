@@ -10,6 +10,7 @@
   <link rel="icon" href="/assets/avatar-favicon.f22984a44cf2.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/assets/avatar-touch.60198b72b15b.png">
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/assets/snowfall.js"></script>
   <style>
     .sky img { width: 100%; height: 100%; object-fit: cover; }
     main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: clamp(24px, 4.6vw, 76px); padding: clamp(30px, 4.6vh, 56px) 0 clamp(24px, 3.4vh, 40px); min-width: 0; outline: none; }
@@ -159,7 +160,14 @@
       <a href="https://blog.luochenup.cn/novel">说说</a>
       <a href="https://blog.luochenup.cn/about">关于我</a>
     </nav>
-    <a class="circle github" href="https://github.com/luochenup" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+    <div class="utilities">
+      <button class="circle snow-toggle" type="button" hidden aria-label="飘雪" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.57 10.6l4.1-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.57 13.4l4.1 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.1 1.1"/>
+        </svg>
+      </button>
+      <a class="circle github" href="https://github.com/luochenup" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="copy" aria-labelledby="lost-title">

@@ -52,6 +52,8 @@ main:focus { outline: none; }
 .scene { display: block; opacity: 0; transition: opacity .8s; }
 .scene.visible { opacity: 1; }
 .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+.snowfall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+@media print { .snowfall, .snow-toggle { display: none; } }
 .sky::after {
   content: "";
   background:
@@ -105,7 +107,9 @@ nav a[aria-current] { color: white; background: #c4ddff24; box-shadow: inset 0 0
   transition: transform .24s, color .22s, background-color .22s, box-shadow .22s, border-color .22s;
 }
 .circle { width: 44px; height: 44px; }
-.focus-mode .icon { width: 19px; height: 19px; }
+.snow-toggle[aria-pressed="true"] { color: var(--accent); }
+.snow-toggle[aria-pressed="false"] { color: #c4cfe2; opacity: .72; }
+.snow-toggle .icon, .focus-mode .icon { width: 19px; height: 19px; }
 .sound span { gap: 3px; height: 100%; }
 .sound i { width: 2px; height: 7px; background: currentColor; border-radius: 3px; }
 .sound i:nth-child(2) { height: 13px; animation-delay: -.42s; }
@@ -178,7 +182,7 @@ nav a[aria-current] { color: white; background: #c4ddff24; box-shadow: inset 0 0
 .thumb[aria-pressed="true"]::after { box-shadow: 0 0 0 2px #081831, 0 0 0 3.5px #eff8ff, 0 0 22px #90c7ff30; }
 .thumb[aria-pressed="true"] img { opacity: 1; }
 .home :is(.brand, nav, .dateline, main, footer) { transition: opacity .35s, visibility .35s; }
-.immersive :is(.brand, nav, .dateline, main, footer, .sound, .skip) { visibility: hidden; opacity: 0; }
+.immersive :is(.brand, nav, .dateline, main, footer, .sound, .snow-toggle, .skip) { visibility: hidden; opacity: 0; }
 .immersive .sky::after { opacity: 0; }
 .immersive .focus-mode { background: #08142469; }
 
@@ -301,12 +305,16 @@ body:has(dialog[open]) { overflow: hidden; }
   .reading a { gap: 9px; font-size: 13px; }
   .reading img { width: 46px; height: 32px; }
 }
+@media (max-width: 450px) {
+  .home .masthead:has(.snow-toggle:not([hidden])) .brand span { display: none; }
+}
 @media (max-width: 390px) {
   :root { --edge: 4vw; }
   .masthead { gap: 3px; }
   nav a { padding-inline: 6px; }
   .utilities .circle { width: 41px; }
   .brand { gap: 3px; font-size: 15px; }
+  .masthead:has(.snow-toggle:not([hidden])) .brand span { display: none; }
   .brand img { width: 30px; height: 30px; }
 }
 @media (max-width: 355px) {
@@ -382,7 +390,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* Project catalog */
-.masthead .github { justify-self: end; }
 .projects { background-color: #081124; position: relative; }
 .projects::before {
   content: "";
@@ -480,7 +487,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .project h2 { font-size: 42px; }
 }
 @media (max-width: 700px) {
-  .masthead .github { border: none; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; margin-right: -8px; }
   #projects { padding-block: 32px 19px; }
   .projects h1 { font-size: 16px; gap: 9px; }
   .projects::before { height: 286px; background-position: 69% top; }

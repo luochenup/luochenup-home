@@ -21,6 +21,7 @@
   <meta property="og:image:alt" content="博客发布台的 Markdown 编辑与预览界面">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/assets/snowfall.js"></script>
   <script defer src="/projects.js"></script>
 </head>
 <body class="projects">
@@ -49,7 +50,14 @@
       <a href="https://blog.luochenup.cn/novel">说说</a>
       <a href="https://blog.luochenup.cn/about">关于我</a>
     </nav>
-    <a class="circle github" href="https://github.com/luochenup" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+    <div class="utilities">
+      <button class="circle snow-toggle" type="button" hidden aria-label="飘雪" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.57 10.6l4.1-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.57 13.4l4.1 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.1 1.1"/>
+        </svg>
+      </button>
+      <a class="circle github" href="https://github.com/luochenup" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+    </div>
   </header>
 
   <main id="projects" tabindex="-1">
