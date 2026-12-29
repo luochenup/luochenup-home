@@ -92,6 +92,26 @@ function fixture(t) {
   return { temp, env, path, git, bare, write, run };
 }
 
+test('build exposes a single direct public resource link on the homepage only', t => {
+  const { path, env } = fixture(t);
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: path(''), env });
+  const readBuild = file => readFileSync(path('dist/' + file), 'utf8');
+  const home = readBuild('index.html');
+  const host = /teleg[.]new[.]tg/gi;
+  assert.equal(home.match(host)?.length, 1);
+  const link = home.match(/<a\b([^>]*\shref\s*=\s*["']https:\/\/teleg\.new\.tg\/["'][^>]*)>([\s\S]*?)<\/a>/i);
+  assert.ok(link, 'use a plain anchor to the public landing page');
+  assert.match(link[1], /\sreferrerpolicy\s*=\s*["']no-referrer["']/i);
+  assert.doesNotMatch(link[1], /\s(?:data-dialog|target|onclick|download|ping)(?=[\s=]|$)/i);
+  assert.match(link[2], /资源公益/);
+  assert.match(link[2], /需验证 Telegram 群成员身份/);
+  assert.match(link[2], /目录仅限 Telegram 群成员/);
+  for (const page of ['projects/index.html', '404.html']) assert.doesNotMatch(readBuild(page), host);
+  for (const asset of readdirSync(path('dist/assets'))) {
+    if (/\.(js|css)$/.test(asset)) assert.doesNotMatch(readBuild('assets/' + asset), host, asset);
+  }
+});
+
 test('default preview leaves real index, commits, objects, ignored files and dist intact', async t => {
   const { temp, git, path, write, run, bare } = fixture(t);
   mkdirSync(path('dist'));
