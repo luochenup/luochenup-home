@@ -78,7 +78,8 @@ function fixture(t) {
     cwd, env: { ...env, ...extra }, timeout: 30_000, encoding: 'utf8',
   });
   for (const name of ['deploy.sh', 'scripts', 'package.json', 'package-lock.json', 'assets', 'index.html',
-    'projects', 'data', 'owo.json', '404.html', 'style.css', 'main.js', 'projects.js', 'edgeone.json', 'vercel.json', '.gitignore']) {
+    'projects', 'data', 'owo.json', '404.html', 'style.css', 'main.js', 'projects.js', 'edgeone.json', 'vercel.json',
+    'robots.txt', 'sitemap.xml', '.gitignore']) {
     cpSync(join(source, name), path(name), { recursive: true });
   }
   git('init', '-q', '-b', 'main');
@@ -92,6 +93,35 @@ function fixture(t) {
   return { temp, env, path, git, bare, write, run };
 }
 
+test('build ships crawler discovery files matching the public pages and their canonical links', t => {
+  const { path, env } = fixture(t);
+  execFileSync(process.execPath, ['scripts/build.mjs'], {
+    cwd: path(''), env: { ...env, HOME_REVISION: revision },
+  });
+  const readBuild = file => readFileSync(path('dist/' + file), 'utf8');
+  const robots = readBuild('robots.txt');
+  const sitemap = readBuild('sitemap.xml');
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/luochenup\.cn\/sitemap\.xml$/m);
+  assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/m);
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(urls, ['https://luochenup.cn/', 'https://luochenup.cn/projects/']);
+  const home = readBuild('index.html');
+  const projects = readBuild('projects/index.html');
+  for (const [html, canonical] of [[home, urls[0]], [projects, urls[1]]]) {
+    const links = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+    assert.deepEqual(links.map(match => match[1]), [canonical]);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    assert.match(html, /<a[^>]+href="\/"/);
+    assert.match(html, /<a[^>]+href="\/projects\/"/);
+  }
+  const notFound = readBuild('404.html');
+  assert.match(notFound, /<meta name="robots" content="noindex, nofollow">/);
+  checkRelease({ home, projects, notFound, emoji: readBuild('owo.json') }, revision);
+});
+
 test('build exposes a single direct public resource link on the homepage only', t => {
   const { path, env } = fixture(t);
   execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: path(''), env });
@@ -103,9 +133,10 @@ test('build exposes a single direct public resource link on the homepage only', 
   assert.ok(link, 'use a plain anchor to the public landing page');
   assert.match(link[1], /\sreferrerpolicy\s*=\s*["']no-referrer["']/i);
   assert.doesNotMatch(link[1], /\s(?:data-dialog|target|onclick|download|ping)(?=[\s=]|$)/i);
-  assert.match(link[2], /资源公益/);
-  assert.match(link[2], /需验证 Telegram 群成员身份/);
-  assert.match(link[2], /目录仅限 Telegram 群成员/);
+  assert.match(link[2], /TG 群资源与限时活动/);
+  assert.match(link[2], /工具 · 教程 · 群内福利/);
+  assert.match(link[2], /查看群内目录/);
+  assert.match(link[2], /加入资源共享群并完成验证后查看/);
   for (const page of ['projects/index.html', '404.html']) assert.doesNotMatch(readBuild(page), host);
   for (const asset of readdirSync(path('dist/assets'))) {
     if (/\.(js|css)$/.test(asset)) assert.doesNotMatch(readBuild('assets/' + asset), host, asset);

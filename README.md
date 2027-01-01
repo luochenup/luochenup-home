@@ -15,7 +15,7 @@ npm run build
 python3 -m http.server 4173 --directory dist
 ```
 
-构建后访问 [本地首页](http://127.0.0.1:4173/)、[项目页](http://127.0.0.1:4173/projects/) 和 [404 页](http://127.0.0.1:4173/404.html)。`dist/` 还包含博客评论表情 `owo.json`、EdgeOne 响应头配置和站点资源。
+构建后访问 [本地首页](http://127.0.0.1:4173/)、[项目页](http://127.0.0.1:4173/projects/) 和 [404 页](http://127.0.0.1:4173/404.html)。`dist/` 还包含博客评论表情 `owo.json`、`robots.txt`、`sitemap.xml`、EdgeOne 响应头配置和站点资源。
 
 `scripts/build.mjs` 为 `assets/` 下的文件、`style.css`、`main.js` 和 `projects.js` 生成含内容哈希的文件名，更新页面、脚本与样式里的资源地址，并检查引用是否有效。改图后重新构建即可。
 
@@ -63,6 +63,8 @@ npm test                  # 自动测试只使用临时 Git 仓库与本机 HTTP
 ## 维护
 
 首页文字、精选文章与元信息位于 `index.html`，共享布局与动画在 `style.css`，场景切换与交互在 `main.js`。修改场景时一并更新 `worlds`、首图的 `picture` 和底部缩略图。首页和项目页分别使用 `assets/share.jpg`、`assets/projects-share.jpg` 作为 1200 × 630 分享图。字体授权见 [Noto Serif SC](assets/NotoSerifSC-OFL.txt) 和 [Noto Sans SC](assets/NotoSansSC-OFL.txt)。
+
+`robots.txt` 提供主域 Sitemap 地址，`sitemap.xml` 只收录首页与项目页，URL 与页面 canonical 保持一致；404 页保留 `noindex`，博客独立维护自己的 Sitemap。新增可收录页面时一并更新 `sitemap.xml` 与构建测试，不填写未经确认的修改日期。构建会复制这两个抓取文件，自动测试检查产物和 canonical，避免源码存在但发布产物遗漏。
 
 环境音乐为 Shirfine 的《幻昼》（Illusionary Daytime），通过网易云音乐的公开播放入口提供，需要联网播放。页面不自动播放；点击右上角音乐按钮后开始循环播放，切到后台时暂停，返回后继续。音源配置在 `index.html` 的 `#ambient-music` 元素。
 

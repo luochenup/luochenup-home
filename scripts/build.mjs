@@ -91,7 +91,10 @@ for (const [file, text] of files) {
 }
 mkdirSync(join(output, 'projects'), { recursive: true });
 for (const [file, text] of files) writeFileSync(join(output, file), text);
-writeFileSync(join(output, 'edgeone.json'), readFileSync(join(root, 'edgeone.json')));
+// Keep root discovery files in the deployed output, not just the source tree.
+for (const file of ['edgeone.json', 'robots.txt', 'sitemap.xml']) {
+  writeFileSync(join(output, file), readFileSync(join(root, file)));
+}
 // Twikoo loads this emoji table from the root domain (EMOTION_CDN=https://luochenup.cn/owo.json).
 writeFileSync(join(output, 'owo.json'), emoji);
 
