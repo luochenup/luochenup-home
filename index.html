@@ -123,17 +123,24 @@
           <a class="circle" href="https://blog.luochenup.cn/atom.xml" aria-label="订阅博客" title="订阅博客" data-dialog="subscribe"><svg class="icon" aria-hidden="true"><use href="#rss"/></svg></a>
         </div>
         <a class="resource-link" href="https://teleg.new.tg/" referrerpolicy="no-referrer">
-          <svg class="icon resource-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" stroke="none" d="M1 7.6 12 1.8 23 7.6 12 13.5Z"/>
-            <path opacity=".8" d="M2 11.8 12 17.4 22 11.8"/>
-            <path opacity=".55" d="M2 16 12 21.6 22 16"/>
+          <svg class="resource-mark" width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="tg-middle" x2=".25" y2="1"><stop stop-color="#b5e9ff"/><stop offset="1" stop-color="#4785fe"/></linearGradient>
+              <linearGradient id="tg-base" x2=".2" y2="1"><stop stop-color="#558bff"/><stop offset="1" stop-color="#2446db"/></linearGradient>
+            </defs>
+            <path fill="url(#tg-base)" d="M4 30 21 21Q24 19 27 21L44 30Q48 32.5 44 35L27 44Q24 46 21 44L4 35Q0 32.5 4 30Z"/>
+            <path fill="url(#tg-middle)" d="M4 21 21 12Q24 10 27 12L44 21Q48 23.5 44 26L27 35Q24 37 21 35L4 26Q0 23.5 4 21Z"/>
+            <path fill="#f5faff" d="M4 12 21 3Q24 1 27 3L44 12Q48 14.5 44 17L27 26Q24 28 21 26L4 17Q0 14.5 4 12Z"/>
+            <path fill="#346bea" d="m13 15 21-6-5 11-7-4 7-4-10 4.5z"/>
           </svg>
           <span class="resource-copy">
             <strong>TG 群资源与限时活动</strong>
-            <span class="resource-topics">工具 · 教程 · 群内福利</span>
-            <span class="resource-note"><span>查看群内目录</span>加入资源共享群并完成验证后查看</span>
-            <span class="resource-compact">加入资源共享群并完成验证后查看</span>
+            <span class="resource-note">
+              <span class="resource-topics">工具 · 教程 · 群内福利</span>
+              <span class="resource-access" title="加入资源共享群并完成验证后查看">入群后验证</span>
+            </span>
           </span>
+          <span class="visually-hidden">查看群内目录</span>
           <svg class="icon resource-arrow" aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
